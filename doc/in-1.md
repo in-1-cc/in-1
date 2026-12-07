@@ -286,8 +286,8 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   Print the in-1.cc one-liner for that shell with *ARGS* appended, for
   pasting into a README, a chat or a script.
   **in-1 --bash rust node** prints
-  **source <(curl -s in-1.cc) rust node** and **in-1 --fish rust node**
-  prints **curl -s in-1.cc | source - rust node**.
+  **source <(curl -sL in-1.cc) rust node** and **in-1 --fish rust node**
+  prints **curl -sL in-1.cc | source - rust node**.
   **--zsh** prints the same line as **--bash**.
   Every argument after the flag is passed through, options and
   *TOOL*@*VERSION* pins included, and quoted when it needs quoting.

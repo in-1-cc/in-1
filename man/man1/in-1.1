@@ -323,8 +323,8 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   Print the in-1.cc one-liner for that shell with \fIARGS\fP appended, for
   pasting into a README, a chat or a script.
   \fBin-1 --bash rust node\fP prints
-  \fBsource <(curl -s in-1.cc) rust node\fP and \fBin-1 --fish rust node\fP
-  prints \fBcurl -s in-1.cc | source - rust node\fP\&.
+  \fBsource <(curl -sL in-1.cc) rust node\fP and \fBin-1 --fish rust node\fP
+  prints \fBcurl -sL in-1.cc | source - rust node\fP\&.
   \fB--zsh\fP prints the same line as \fB--bash\fP\&.
   Every argument after the flag is passed through, options and
   \fITOOL\fP@\fIVERSION\fP pins included, and quoted when it needs quoting.

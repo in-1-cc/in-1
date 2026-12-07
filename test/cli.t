@@ -49,15 +49,15 @@ has "$out" 'type=function' "source <(in-1 --rc): defines the function"
 has "$out" "root=$ROOT" "source <(in-1 --rc): IN1_ROOT is the clone"
 
 out=$(bin/in-1 --bash foo bar)
-is "$out" 'source <(curl -s in-1.cc) foo bar' "--bash prints the one-liner"
+is "$out" 'source <(curl -sL in-1.cc) foo bar' "--bash prints the one-liner"
 out=$(bin/in-1 --zsh -q rust@1.90.0)
-is "$out" 'source <(curl -s in-1.cc) -q rust@1.90.0' \
+is "$out" 'source <(curl -sL in-1.cc) -q rust@1.90.0' \
   "--zsh prints the one-liner with options and pins"
 out=$(bin/in-1 --fish foo 'a b')
-is "$out" "curl -s in-1.cc | source - foo 'a b'" \
+is "$out" "curl -sL in-1.cc | source - foo 'a b'" \
   "--fish prints the pipe form and quotes as needed"
 out=$(bin/in-1 --bash)
-is "$out" 'source <(curl -s in-1.cc)' "--bash alone prints the bare one-liner"
+is "$out" 'source <(curl -sL in-1.cc)' "--bash alone prints the bare one-liner"
 has "$(bin/in-1 --complete bash)" '--fish' "--complete bash offers --fish"
 has "$(bin/in-1 --complete zsh)" '--fish' "--complete zsh offers --fish"
 has "$(bin/in-1 --complete fish)" '-l fish' "--complete fish offers --fish"

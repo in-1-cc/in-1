@@ -1297,9 +1297,9 @@ one-liner() (
     args+=" $arg"
   done
   if [[ $shell == fish ]]; then
-    printf 'curl -s in-1.cc | source -%s\n' "$args"
+    printf 'curl -sL in-1.cc | source -%s\n' "$args"
   else
-    printf 'source <(curl -s in-1.cc)%s\n' "$args"
+    printf 'source <(curl -sL in-1.cc)%s\n' "$args"
   fi
 )
 
