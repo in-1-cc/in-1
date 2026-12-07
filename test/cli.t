@@ -60,6 +60,7 @@ out=$(bin/in-1 --bash)
 is "$out" 'source <(curl -s in-1.cc)' "--bash alone prints the bare one-liner"
 has "$(bin/in-1 --complete bash)" '--fish' "--complete bash offers --fish"
 has "$(bin/in-1 --complete zsh)" '--fish' "--complete zsh offers --fish"
+has "$(bin/in-1 --complete fish)" '-l fish' "--complete fish offers --fish"
 
 out=$(bin/in-1 --help)
 has "$out" '--bash|--zsh|--fish' "--help documents the one-liner flags"
