@@ -460,6 +460,16 @@ just:
   desc: Handy command runner for project recipes
   comp: [bash, zsh, fish]
   site: https://just.systems
+k0s:
+  repo: https://github.com/k0sproject/k0s
+  auth: twz123
+  desc: Zero friction single binary Kubernetes distribution
+  site: https://k0sproject.io
+k0sctl:
+  repo: https://github.com/k0sproject/k0sctl
+  auth: kke
+  desc: Bootstrapping and management tool for k0s clusters
+  site: https://docs.k0sproject.io/stable/k0sctl-install/
 k3d:
   repo: https://github.com/k3d-io/k3d
   auth: iwilltry42

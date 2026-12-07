@@ -476,6 +476,16 @@ just-desc := Handy command runner for project recipes
 just-repo := https://github.com/casey/just
 just-site := https://just.systems
 
+k0s-auth := twz123
+k0s-desc := Zero friction single binary Kubernetes distribution
+k0s-repo := https://github.com/k0sproject/k0s
+k0s-site := https://k0sproject.io
+
+k0sctl-auth := kke
+k0sctl-desc := Bootstrapping and management tool for k0s clusters
+k0sctl-repo := https://github.com/k0sproject/k0sctl
+k0sctl-site := https://docs.k0sproject.io/stable/k0sctl-install/
+
 k3d-auth := iwilltry42
 k3d-comp := bash zsh fish
 k3d-desc := Run lightweight Kubernetes clusters in Docker
