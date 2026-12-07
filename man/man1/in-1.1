@@ -46,6 +46,9 @@ in-1 \- instant dev tools for your current shell
 \fBin-1\fP \fB--rc\fP
 
 .PP
+\fBin-1\fP \fB--bash\fP|\fB--zsh\fP|\fB--fish\fP [\fIARGS\fP\&...]
+
+.PP
 \fBin-1\fP \fB--update\fP [\fIOPTIONS\fP] [\fITOOL\fP\&...]
 
 .PP
@@ -314,6 +317,17 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   tools, without running those tools during shell startup.
   Since it goes through the \fBin-1\fP on \fIPATH\fP, the line keeps working
   after \fBin-1 --local in-1\fP installs a newer version.
+
+.PP
+\fB--bash\fP, \fB--zsh\fP, \fB--fish\fP [\fIARGS\fP\&...]
+  Print the in-1.cc one-liner for that shell with \fIARGS\fP appended, for
+  pasting into a README, a chat or a script.
+  \fBin-1 --bash rust node\fP prints
+  \fBsource <(curl -s in-1.cc) rust node\fP and \fBin-1 --fish rust node\fP
+  prints \fBcurl -s in-1.cc | source - rust node\fP\&.
+  \fB--zsh\fP prints the same line as \fB--bash\fP\&.
+  Every argument after the flag is passed through, options and
+  \fITOOL\fP@\fIVERSION\fP pins included, and quoted when it needs quoting.
 
 .PP
 \fB--update\fP

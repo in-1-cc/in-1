@@ -299,6 +299,8 @@ in-1 --show [TOOL...]        Show installed versions and locations
 in-1 --env SHELL TOOL...     Print env setup code for SHELL
 in-1 --complete SHELL        Print in-1 command completion for SHELL
 in-1 --rc                    Print the shell setup line (source it)
+in-1 --bash|--zsh|--fish ARGS...
+                             Print the in-1.cc one-liner for ARGS
 in-1 -q|--quiet ARGS...      Suppress output on success
 in-1 --update [ARGS]         Update in-1 and makes, then continue
 in-1 --reset [ARGS]          Remove managed tools and state; keep in-1

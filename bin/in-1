@@ -89,6 +89,10 @@ main() {
           to-user "$mode" "$shell"
         return 0
         ;;
+      --bash|--zsh|--fish)
+        one-liner "${arg#--}" "$@" | to-user "$mode" "$shell"
+        return 0
+        ;;
       --help|-h)
         show-help "$mode" "$shell"
         return 0
@@ -210,6 +214,8 @@ Usage:
                                (bash, zsh or fish)
   in-1 --complete SHELL        Print in-1 command completion for SHELL
   in-1 --rc                    Print the shell setup line (source it)
+  in-1 --bash|--zsh|--fish ARGS...
+                               Print the in-1.cc one-liner for ARGS
   in-1 -q|--quiet ARGS...      Suppress output on success
   in-1 --update [ARGS]         Update in-1 and makes, then continue
   in-1 --reset [ARGS]          Remove managed tools and state; keep in-1
@@ -1281,6 +1287,22 @@ sq() (
   printf "'%s'" "$s"
 )
 
+# Print the in-1.cc one-liner for $1 (bash, zsh or fish) with the
+# remaining arguments appended, quoted only when needed.
+one-liner() (
+  shell=$1; shift
+  args=''
+  for arg; do
+    [[ $arg =~ ^[A-Za-z0-9@._/=+:,-]+$ ]] || arg=$(sq "$arg")
+    args+=" $arg"
+  done
+  if [[ $shell == fish ]]; then
+    printf 'curl -s in-1.cc | source -%s\n' "$args"
+  else
+    printf 'source <(curl -s in-1.cc)%s\n' "$args"
+  fi
+)
+
 # Single-quote $1 for fish eval
 fq() (
   s=${1//\\/\\\\}
@@ -2217,7 +2239,8 @@ do-complete() (
 _in_1_complete() {
   local cur=${COMP_WORDS[COMP_CWORD]}
   local opts='--asset --env -L --local -T --temp --list --show --complete --rc
-    --uninstall --prune -q --quiet --update --reset --version --help'
+    --bash --zsh --fish --uninstall --prune -q --quiet --update --reset
+    --version --help'
   local entry name word
   local -a labels=()
   COMPREPLY=()
@@ -2246,8 +2269,9 @@ complete -F _in_1_complete in-1
 _in_1_complete() {
   local -a opts names labels
   local entry name
-  opts=(--asset --env -L --local -T --temp --list --show --complete --rc --uninstall
-    --prune -q --quiet --update --reset --version --help)
+  opts=(--asset --env -L --local -T --temp --list --show --complete --rc
+    --bash --zsh --fish --uninstall --prune -q --quiet --update --reset
+    --version --help)
   for name in "${opts[@]}"; do
     [[ $name == "$PREFIX"* ]] || continue
     names+=("$name")

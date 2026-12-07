@@ -33,6 +33,8 @@ in-1 - instant dev tools for your current shell
 
 **in-1** **--rc**
 
+**in-1** **--bash**|**--zsh**|**--fish** [*ARGS*...]
+
 **in-1** **--update** [*OPTIONS*] [*TOOL*...]
 
 **in-1** **--reset** [*OPTIONS*] [*TOOL*...]
@@ -279,6 +281,16 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   tools, without running those tools during shell startup.
   Since it goes through the **in-1** on *PATH*, the line keeps working
   after **in-1 --local in-1** installs a newer version.
+
+**--bash**, **--zsh**, **--fish** [*ARGS*...]
+  Print the in-1.cc one-liner for that shell with *ARGS* appended, for
+  pasting into a README, a chat or a script.
+  **in-1 --bash rust node** prints
+  **source <(curl -s in-1.cc) rust node** and **in-1 --fish rust node**
+  prints **curl -s in-1.cc | source - rust node**.
+  **--zsh** prints the same line as **--bash**.
+  Every argument after the flag is passed through, options and
+  *TOOL*@*VERSION* pins included, and quoted when it needs quoting.
 
 **--update**
   Update the in-1 clone and the makes clone under *IN1_ROOT* before

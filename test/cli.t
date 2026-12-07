@@ -48,7 +48,21 @@ out=$(env -u IN1_ROOT bash -c '
 has "$out" 'type=function' "source <(in-1 --rc): defines the function"
 has "$out" "root=$ROOT" "source <(in-1 --rc): IN1_ROOT is the clone"
 
+out=$(bin/in-1 --bash foo bar)
+is "$out" 'source <(curl -s in-1.cc) foo bar' "--bash prints the one-liner"
+out=$(bin/in-1 --zsh -q rust@1.90.0)
+is "$out" 'source <(curl -s in-1.cc) -q rust@1.90.0' \
+  "--zsh prints the one-liner with options and pins"
+out=$(bin/in-1 --fish foo 'a b')
+is "$out" "curl -s in-1.cc | source - foo 'a b'" \
+  "--fish prints the pipe form and quotes as needed"
+out=$(bin/in-1 --bash)
+is "$out" 'source <(curl -s in-1.cc)' "--bash alone prints the bare one-liner"
+has "$(bin/in-1 --complete bash)" '--fish' "--complete bash offers --fish"
+has "$(bin/in-1 --complete zsh)" '--fish' "--complete zsh offers --fish"
+
 out=$(bin/in-1 --help)
+has "$out" '--bash|--zsh|--fish' "--help documents the one-liner flags"
 has "$out" 'in-1 --rc' "--help documents --rc"
 has "$out" 'Usage' "--help prints usage"
 has "$out" 'IN1_ROOT' "--help documents IN1_ROOT"
