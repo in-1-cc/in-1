@@ -870,6 +870,7 @@ yamlscript:
   auth: ingydotnet
   desc: Functional programming language using YAML syntax
   bin: ys
+  also: ys-0
   site: https://yamlscript.org/
 yamlstar:
   repo: https://github.com/yaml/yamlstar

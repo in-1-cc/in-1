@@ -882,6 +882,7 @@ yamlschema-man := ysd yamlschema-design yamlschema-json-schema yamlschema
 yamlschema-repo := https://github.com/yaml/yamlschema
 
 yamlscript-bin := ys
+yamlscript-also := ys-0
 yamlscript-auth := ingydotnet
 yamlscript-desc := Functional programming language using YAML syntax
 yamlscript-repo := https://github.com/yaml/yamlscript
