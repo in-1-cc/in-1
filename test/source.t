@@ -355,7 +355,7 @@ if have-in1-mk "in-1 as a tool"; then
   has "$out" "root=$stable" "one-liner --local in-1: selects persistent state"
 
   # The shell function honors the locally installed .rc root, but a
-  # later one-liner follows it unless --temp is requested.
+  # later one-liner follows it unless --tmp is requested.
   session_tmp=$SCRATCH/session-tmp
   out=$(
     env -u IN1_ROOT TMPDIR="$session_tmp" \
@@ -367,7 +367,7 @@ if have-in1-mk "in-1 as a tool"; then
       echo "function-command=$(type -P in-1)"
       source ./rc in-1 '"$in1_args"' >/dev/null 2>&1
       echo "normal-command=$(type -P in-1)"
-      source ./rc --temp in-1 '"$in1_args"' >/dev/null 2>&1
+      source ./rc --tmp in-1 '"$in1_args"' >/dev/null 2>&1
       echo "session-root=$IN1_ROOT"
       echo "session-command=$(type -P in-1)"
       in-1 ys >/dev/null 2>&1
@@ -387,7 +387,7 @@ if have-in1-mk "in-1 as a tool"; then
   has "$out" "normal-command=$pfx/bin/in-1" \
     "a later normal one-liner follows the installed prefix"
   has "$out" "session-root=$session_root/share/in-1/local" \
-    "a later --temp one-liner selects temporary state"
+    "a later --tmp one-liner selects temporary state"
   has "$out" "session-command=$session_root/bin/in-1" \
     "the later one-liner selects its temporary in-1"
   has "$out" "from '$session_root/bin'" \

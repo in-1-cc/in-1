@@ -16,7 +16,7 @@ in-1 \- instant dev tools for your current shell
 \fBin-1\fP \fB-L\fP|\fB--local\fP \fITOOL\fP\&...
 
 .PP
-\fBin-1\fP \fB-T\fP|\fB--temp\fP \fITOOL\fP\&...
+\fBin-1\fP \fB-T\fP|\fB--tmp\fP \fITOOL\fP\&...
 
 .PP
 \fBin-1\fP \fB--uninstall\fP \fITOOL\fP\&... [\fIPREFIX\fP=\fIDIR\fP]
@@ -122,7 +122,7 @@ A fresh bootstrap or source checkout with no installed in-1 defaults to
 \fI$TMPDIR/in-1\fP (\fI/tmp/in-1\fP when \fITMPDIR\fP is unset).
 The bootstrap clone lives separately in \fI$TMPDIR/in-1/bootstrap\fP\&.
 \fB-L\fP or \fB--local\fP selects a persistent prefix;
-\fB-T\fP or \fB--temp\fP forces the temporary one.
+\fB-T\fP or \fB--tmp\fP forces the temporary one.
 Installation, \fB--show\fP, \fB--uninstall\fP, \fB--prune\fP, and \fB--reset\fP
 share this selection.
 
@@ -192,12 +192,12 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   \fB--local in-1\fP sources the installed in-1's \fI\&.rc\fP right away.
 
 .PP
-\fB-T\fP, \fB--temp\fP
+\fB-T\fP, \fB--tmp\fP
   Always select \fI$TMPDIR/in-1\fP (default \fI/tmp/in-1\fP), with command wrappers
   directly in its \fIbin\fP directory and state under \fIshare/in-1/local\fP\&.
   Ignore inherited \fIPREFIX\fP and \fIIN1_ROOT\fP\&.
   Reject a \fIPREFIX\fP=\fIDIR\fP argument or \fB--local\fP in the same invocation.
-  For example, \fBin-1 --temp --show\fP lists temporary installations.
+  For example, \fBin-1 --tmp --show\fP lists temporary installations.
   An old conflicting temporary checkout is left untouched; move it aside
   before retrying with the new layout.
 
@@ -219,7 +219,7 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   the shell function.
   The curl one-liner rejects \fB--uninstall\fP; install the \fBin-1\fP
   command into the session first.
-  Use \fB--temp\fP or an explicit \fIPREFIX\fP to select another installation.
+  Use \fB--tmp\fP or an explicit \fIPREFIX\fP to select another installation.
   Aliases work here too (\fBin-1 --uninstall bb\fP removes babashka) and
   \fBin-1 --uninstall in-1\fP removes the command itself.
   \fB--reset\fP removes other managed tools but preserves in-1 itself.
@@ -239,7 +239,7 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   Ambiguous tools remain unchanged and produce an error.
   Missing explicitly requested tools also produce errors; other tools continue.
   Empty prefixes and tools already down to one version succeed.
-  Prefix selection follows installation, including \fB--local\fP, \fB--temp\fP,
+  Prefix selection follows installation, including \fB--local\fP, \fB--tmp\fP,
   and \fIPREFIX\fP=\fIDIR\fP\&.
   Pruning never initializes Makes, installs or updates anything, and ignores
   \fIIN1_UPDATE\fP\&.
@@ -290,7 +290,7 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   with a dash.
   No matches produce no output and succeed; an invalid pattern fails.
   Prefix selection follows installation and \fB--uninstall\fP\&.
-  \fIPREFIX\fP=\fIDIR\fP overrides the environment and default, except with \fB--temp\fP\&.
+  \fIPREFIX\fP=\fIDIR\fP overrides the environment and default, except with \fB--tmp\fP\&.
   This operation does not install or update anything, ignores \fIIN1_UPDATE\fP,
   and rejects \fB--update\fP and \fB--reset\fP\&.
 
@@ -367,7 +367,7 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   State directory for Makes, logs and the download cache.
   Default: \fIPREFIX/share/in-1/local\fP, independent of tool versions.
   It does not determine where command wrappers are installed.
-  The one-liner and \fB--temp\fP ignore an inherited value.
+  The one-liner and \fB--tmp\fP ignore an inherited value.
   A sourced development checkout may use its own directory for state.
   Sourcing \fI\&.rc\fP exports it.
 
@@ -384,7 +384,7 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
   A relative path is anchored to the current directory.
   A \fIPREFIX\fP=\fIDIR\fP argument takes precedence over the environment.
   A trailing \fI/bin\fP is stripped with a warning.
-  \fB--temp\fP ignores the environment and rejects the argument form.
+  \fB--tmp\fP ignores the environment and rejects the argument form.
 
 .PP
 \fBIN1_VERSION\fP
@@ -424,14 +424,14 @@ Any \fIVAR\fP=\fIVALUE\fP argument is passed through to makes as a variable.
 Try Rust and Node temporarily, even with a persistent in-1:
 
 .EX
-source <(curl -sL in-1.cc) --temp rust node
+source <(curl -sL in-1.cc) --tmp rust node
 .EE
 
 .PP
 Same, from fish:
 
 .EX
-curl -sL in-1.cc | source - --temp rust node
+curl -sL in-1.cc | source - --tmp rust node
 .EE
 
 .PP

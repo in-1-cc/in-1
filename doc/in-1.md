@@ -13,7 +13,7 @@ in-1 - instant dev tools for your current shell
 
 **in-1** **-L**|**--local** *TOOL*...
 
-**in-1** **-T**|**--temp** *TOOL*...
+**in-1** **-T**|**--tmp** *TOOL*...
 
 **in-1** **--uninstall** *TOOL*... [*PREFIX*=*DIR*]
 
@@ -101,7 +101,7 @@ A fresh bootstrap or source checkout with no installed in-1 defaults to
 *$TMPDIR/in-1* (*/tmp/in-1* when *TMPDIR* is unset).
 The bootstrap clone lives separately in *$TMPDIR/in-1/bootstrap*.
 **-L** or **--local** selects a persistent prefix;
-**-T** or **--temp** forces the temporary one.
+**-T** or **--tmp** forces the temporary one.
 Installation, **--show**, **--uninstall**, **--prune**, and **--reset**
 share this selection.
 
@@ -163,12 +163,12 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   the current shell also forgets any stale command paths, and a
   **--local in-1** sources the installed in-1's *.rc* right away.
 
-**-T**, **--temp**
+**-T**, **--tmp**
   Always select *$TMPDIR/in-1* (default */tmp/in-1*), with command wrappers
   directly in its *bin* directory and state under *share/in-1/local*.
   Ignore inherited *PREFIX* and *IN1_ROOT*.
   Reject a *PREFIX*=*DIR* argument or **--local** in the same invocation.
-  For example, **in-1 --temp --show** lists temporary installations.
+  For example, **in-1 --tmp --show** lists temporary installations.
   An old conflicting temporary checkout is left untouched; move it aside
   before retrying with the new layout.
 
@@ -189,7 +189,7 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   the shell function.
   The curl one-liner rejects **--uninstall**; install the **in-1**
   command into the session first.
-  Use **--temp** or an explicit *PREFIX* to select another installation.
+  Use **--tmp** or an explicit *PREFIX* to select another installation.
   Aliases work here too (**in-1 --uninstall bb** removes babashka) and
   **in-1 --uninstall in-1** removes the command itself.
   **--reset** removes other managed tools but preserves in-1 itself.
@@ -208,7 +208,7 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   Ambiguous tools remain unchanged and produce an error.
   Missing explicitly requested tools also produce errors; other tools continue.
   Empty prefixes and tools already down to one version succeed.
-  Prefix selection follows installation, including **--local**, **--temp**,
+  Prefix selection follows installation, including **--local**, **--tmp**,
   and *PREFIX*=*DIR*.
   Pruning never initializes Makes, installs or updates anything, and ignores
   *IN1_UPDATE*.
@@ -257,7 +257,7 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   with a dash.
   No matches produce no output and succeed; an invalid pattern fails.
   Prefix selection follows installation and **--uninstall**.
-  *PREFIX*=*DIR* overrides the environment and default, except with **--temp**.
+  *PREFIX*=*DIR* overrides the environment and default, except with **--tmp**.
   This operation does not install or update anything, ignores *IN1_UPDATE*,
   and rejects **--update** and **--reset**.
 
@@ -326,7 +326,7 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   State directory for Makes, logs and the download cache.
   Default: *PREFIX/share/in-1/local*, independent of tool versions.
   It does not determine where command wrappers are installed.
-  The one-liner and **--temp** ignore an inherited value.
+  The one-liner and **--tmp** ignore an inherited value.
   A sourced development checkout may use its own directory for state.
   Sourcing *.rc* exports it.
 
@@ -341,7 +341,7 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
   A relative path is anchored to the current directory.
   A *PREFIX*=*DIR* argument takes precedence over the environment.
   A trailing */bin* is stripped with a warning.
-  **--temp** ignores the environment and rejects the argument form.
+  **--tmp** ignores the environment and rejects the argument form.
 
 **IN1_VERSION**
   The in-1 git ref to use.
@@ -373,11 +373,11 @@ Any *VAR*=*VALUE* argument is passed through to makes as a variable.
 
 Try Rust and Node temporarily, even with a persistent in-1:
 
-    source <(curl -sL in-1.cc) --temp rust node
+    source <(curl -sL in-1.cc) --tmp rust node
 
 Same, from fish:
 
-    curl -sL in-1.cc | source - --temp rust node
+    curl -sL in-1.cc | source - --tmp rust node
 
 Pin a version (both `go` and `go-1.23.4` end up on PATH):
 

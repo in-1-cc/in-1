@@ -84,12 +84,12 @@ for shell in bash zsh fish; do
     "$shell: pinned requests install and uninstall through the shell function"
   if [[ $shell == fish ]]; then
     out=$(fish --no-config -c '
-      source ./rc -q --temp jolt@0.8.20 jolt@0.8.19
+      source ./rc -q --tmp jolt@0.8.20 jolt@0.8.19
       jolt --version
     ')
   else
     out=$("$shell" -c '
-      source ./rc -q --temp jolt@0.8.20 jolt@0.8.19
+      source ./rc -q --tmp jolt@0.8.20 jolt@0.8.19
       jolt --version
     ')
   fi

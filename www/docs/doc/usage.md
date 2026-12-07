@@ -133,7 +133,7 @@ in-1 never overwrites a file in `$PREFIX/bin` that it did not create.
 
 ## Temporary installs
 
-`-T` or `--temp` forces `${TMPDIR:-/tmp}/in-1`, ignoring inherited
+`-T` or `--tmp` forces `${TMPDIR:-/tmp}/in-1`, ignoring inherited
 `PREFIX` and `IN1_ROOT`.
 It rejects `PREFIX=DIR` arguments and cannot be combined with `--local`.
 It also works with `--show`, `--uninstall`, `--prune`, and `--reset`.
@@ -213,7 +213,7 @@ Piped output is plain; `NO_COLOR` or `TERM=dumb` disables styling.
 ```bash
 in-1 --prune                 # all installed tools, including in-1
 in-1 --prune bb node         # selected tools; aliases work too
-in-1 --temp --prune          # temporary installations
+in-1 --tmp --prune          # temporary installations
 in-1 --prune PREFIX=~/.local # an explicit prefix
 ```
 
@@ -291,7 +291,7 @@ After a reset `IN1_TOOLS` lists only the tools installed since.
 ```text
 in-1 TOOL... [VAR=VALUE]...  Install tools for this shell session
 in-1 -L|--local TOOL...      Install tools under PREFIX for keeps
-in-1 -T|--temp TOOL...       Use $TMPDIR/in-1, ignoring inherited PREFIX
+in-1 -T|--tmp TOOL...        Use $TMPDIR/in-1, ignoring inherited PREFIX
 in-1 --uninstall TOOL...     Remove tools from their install prefix
 in-1 --prune [TOOL...]       Remove versions except the current install
 in-1 --list [PATTERN]        List available tools, optionally filtered
@@ -321,7 +321,7 @@ in-1 --env fish rust | source      # fish
 `IN1_ROOT`
 :   State directory for Makes, logs and downloads.
     Default: `$PREFIX/share/in-1/local`.
-    The one-liner and `--temp` ignore an inherited value.
+    The one-liner and `--tmp` ignore an inherited value.
     A sourced development checkout may use its own directory for state.
     This variable does not choose the installation prefix.
     Sourcing `.rc` exports it.
@@ -336,7 +336,7 @@ in-1 --env fish rust | source      # fish
     Normally the public prefix of the installed in-1, otherwise
     `${TMPDIR:-/tmp}/in-1`.
     `-L` or `--local` falls back to `~/.local` or `/usr/local` when root.
-    `-T` or `--temp` ignores this variable and rejects an argument override.
+    `-T` or `--tmp` ignores this variable and rejects an argument override.
     A relative path is anchored to the current directory.
     A `PREFIX=DIR` argument sets it too, so the one-liner can pick a
     prefix: `source <(curl -sL in-1.cc) jq PREFIX=/opt/tools`.

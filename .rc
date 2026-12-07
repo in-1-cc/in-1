@@ -16,7 +16,7 @@
 # does the same for the in-1 it installs.)  Then:
 #
 #   in-1 rust node       # install alongside in-1
-#   in-1 --temp jq       # install under $TMPDIR/in-1
+#   in-1 --tmp jq       # install under $TMPDIR/in-1
 #   in-1 --local jq      # install jq under ~/.local for keeps
 #   in-1 --uninstall jq  # remove that again
 #   in-1 --prune         # keep only each tool's currently selected version
@@ -96,7 +96,7 @@ in-1() {
     if [ -n "$in1_skip" ]; then in1_skip=""; continue; fi
     case $first in
       --asset) in1_skip=1; continue;;
-      --update|--reset|-L|--local|-T|--temp|-q|--quiet) continue;;
+      --update|--reset|-L|--local|-T|--tmp|--temp|-q|--quiet) continue;;
     esac
     break
   done
@@ -180,7 +180,7 @@ function in-1
       set in1_skip 1
       continue
     end
-    if not contains -- "$first" --update --reset -L --local -T --temp \
+    if not contains -- "$first" --update --reset -L --local -T --tmp \
         -q --quiet
       break
     end

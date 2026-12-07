@@ -38,7 +38,7 @@ duration of the shell session.
 
 The default follows the public bin directory of an installed in-1.
 Without one, it uses `${TMPDIR:-/tmp}/in-1`.
-Use `-T` or `--temp` to force that temporary prefix, or `-L` or `--local`
+Use `-T` or `--tmp` to force that temporary prefix, or `-L` or `--local`
 for a persistent installation (normally `~/.local`).
 Wrappers always go in `PREFIX/bin`, with versioned tools in `PREFIX/share`.
 
@@ -88,7 +88,7 @@ the current shell:
 
 ```bash
 in-1 rust node    # install alongside in-1
-in-1 --temp jq    # temporary install under $TMPDIR/in-1
+in-1 --tmp jq    # temporary install under $TMPDIR/in-1
 in-1 --list       # all available tools
 in-1 --local jq   # persistent install under ~/.local
 in-1 --update     # update in-1

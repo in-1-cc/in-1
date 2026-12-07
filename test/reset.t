@@ -95,8 +95,8 @@ has "$out" 'not an in-1 state directory' 'Unrecognized state rejected'
 [[ -e $notstate/cache/keep && -e $pfx/bin/foo-1 ]] &&
   pass 'Refusal happens before any tool deletion'
 
-# --temp ignores inherited persistent state and PREFIX.
-out=$(PREFIX=$SCRATCH/persistent IN1_ROOT=$notstate bin/in-1 --temp --reset 2>&1)
+# --tmp ignores inherited persistent state and PREFIX.
+out=$(PREFIX=$SCRATCH/persistent IN1_ROOT=$notstate bin/in-1 --tmp --reset 2>&1)
 has "$out" "removed managed tools from '$pfx'" 'Temp reset selects temporary tools'
 [[ -e $notstate/cache/keep ]] && pass 'Temp reset preserves persistent state'
 

@@ -37,7 +37,7 @@ has "$(PREFIX=$SCRATCH/explicit "$pfx/bin/in-1" --show)" explicit-tool \
   'Environment PREFIX overrides installed prefix'
 has "$(PREFIX=$pfx bin/in-1 --show PREFIX="$SCRATCH/explicit")" explicit-tool \
   'Argument PREFIX overrides environment'
-has "$(PREFIX=$pfx "$pfx/bin/in-1" --temp --show)" temporary-tool \
+has "$(PREFIX=$pfx "$pfx/bin/in-1" --tmp --show)" temporary-tool \
   'Temp ignores inherited PREFIX and installed prefix'
 has "$("$pfx/bin/in-1" --local --show)" permanent-tool \
   'Local keeps an existing persistent prefix'
@@ -48,7 +48,7 @@ has "$(PREFIX=$pfx "$pfx/bin/in-1" -T --show)" temporary-tool \
 has "$(bin/in-1 --local --show PREFIX="$SCRATCH/explicit")" explicit-tool \
   'Local accepts an explicit private prefix for Jus'
 
-for args in '--local --temp' '--temp --local' '--temp PREFIX=/unused' \
+for args in '--local --tmp' '--tmp --local' '--tmp PREFIX=/unused' \
   '-L -T' '-T -L' '-T PREFIX=/unused'
 do
   status=0
@@ -68,7 +68,7 @@ for shell in bash zsh fish; do
       source $clone/.rc
       command -s in-1
       in-1 --show permanent-tool
-      in-1 --temp --show temporary-tool
+      in-1 --tmp --show temporary-tool
       printf "%s\n" $PATH
     ')
   else
@@ -78,7 +78,7 @@ for shell in bash zsh fish; do
       command -v in-1 | tail -1
       type -p in-1 2>/dev/null || true
       in-1 --show permanent-tool
-      in-1 --temp --show temporary-tool
+      in-1 --tmp --show temporary-tool
       printf "%s\n" "$PATH"
     ')
   fi
@@ -94,14 +94,14 @@ done
 [[ ! -e $pfx/bin/permanent-tool && -e $tmp/bin/temporary-tool ]] &&
   pass 'Uninstall uses persistent prefix without touching temp' ||
   fail 'Uninstall uses persistent prefix without touching temp'
-"$pfx/bin/in-1" -q --temp --uninstall temporary-tool
+"$pfx/bin/in-1" -q --tmp --uninstall temporary-tool
 [[ ! -e $tmp/bin/temporary-tool && -e $pfx/bin/in-1 ]] &&
   pass 'Temp uninstall preserves persistent in-1' ||
   fail 'Temp uninstall preserves persistent in-1'
 
 legacy=$SCRATCH/legacy/in-1
 mkdir -p "$legacy/.git"
-out=$(TMPDIR=$SCRATCH/legacy bin/in-1 --temp --show 2>&1 || true)
+out=$(TMPDIR=$SCRATCH/legacy bin/in-1 --tmp --show 2>&1 || true)
 has "$out" 'move it aside' 'Legacy temporary checkout is rejected'
 if [[ -d $legacy/.git && ! -e $legacy/bootstrap ]]; then
   pass 'Legacy tree is preserved'

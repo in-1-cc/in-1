@@ -329,7 +329,7 @@ fake-install session 1
 fake-install session 2
 pfx=$persistent
 out=$(PREFIX=$persistent IN1_ROOT=$SCRATCH/persistent-state \
-  bin/in-1 --temp --prune 2>&1)
+  bin/in-1 --tmp --prune 2>&1)
 has "$out" 'Pruned session: kept 2' 'Temp selects temporary installations'
 if [[ -d $persistent/share/foo/8 ]]; then
   pass 'Temp preserves persistent installations'
@@ -340,7 +340,7 @@ out=$(PREFIX=$pfx/bin bin/in-1 --local --prune foo 2>&1)
 is "$(grep -c 'Pruned foo:' <<< "$out")" 1 \
   'Local placement and normalized environment prefix are supported'
 status=0
-out=$(bin/in-1 --temp --prune PREFIX="$pfx" 2>&1) || status=$?
+out=$(bin/in-1 --tmp --prune PREFIX="$pfx" 2>&1) || status=$?
 is "$status" 1 'Temp rejects an explicit PREFIX argument'
 
 has "$(bin/in-1 --help)" '--prune [TOOL...]' 'Help documents pruning'

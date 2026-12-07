@@ -29,7 +29,7 @@ The bootstrap clone goes in `${TMPDIR:-/tmp}/in-1/bootstrap`.
 Tools install alongside an existing in-1, or under `${TMPDIR:-/tmp}/in-1`
 when no installed in-1 exists.
 Their wrappers always go in `PREFIX/bin` and are activated in your current shell.
-Pass `--temp` to force the temporary prefix even with a persistent in-1.
+Pass `--tmp` to force the temporary prefix even with a persistent in-1.
 Pass `-q` or `--quiet` for silent use in a script:
 
 ```bash
@@ -172,7 +172,7 @@ It updates makes automatically before installs.
 ```bash
 in-1 --uninstall rust node  # remove tools installed with --local
 in-1 --uninstall in-1       # remove the command and its state
-in-1 --temp --uninstall jq  # remove a temporary installation
+in-1 --tmp --uninstall jq  # remove a temporary installation
 in-1 --uninstall jolt@0.8.20 # remove only one version
 ```
 

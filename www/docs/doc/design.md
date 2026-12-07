@@ -72,7 +72,7 @@ All modes share the same install-and-wrap machinery:
   Without an installed in-1, it defaults to `${TMPDIR:-/tmp}/in-1`.
 * `-L` or `--local` selects a persistent prefix, falling back to `~/.local`.
 * `PREFIX=DIR` overrides normal and local defaults.
-* `-T` or `--temp` forces the temporary prefix, ignoring inherited
+* `-T` or `--tmp` forces the temporary prefix, ignoring inherited
   `PREFIX` and rejecting an explicit prefix argument or `--local`.
 
 Sourced calls activate `PREFIX/bin`, man pages and completions in the caller.
