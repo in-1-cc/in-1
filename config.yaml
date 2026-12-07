@@ -873,6 +873,18 @@ yq:
   comp: [bash, zsh, fish]
   man: yq
   site: https://mikefarah.gitbook.io/yq/
+ys-0:
+  repo: https://github.com/yaml/yamlscript
+  auth: ingydotnet
+  desc: Stable v0 track of the YAMLScript ys command
+  also: ys
+  site: https://yamlscript.org/
+ys-1:
+  repo: https://github.com/yaml/yamlscript
+  auth: ingydotnet
+  desc: Prerelease v1 track of the YAMLScript ys command
+  also: ys
+  site: https://yamlscript.org/
 zig:
   repo: https://github.com/ziglang/zig
   auth: andrewrk

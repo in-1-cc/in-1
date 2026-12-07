@@ -889,6 +889,18 @@ yq-man := yq
 yq-repo := https://github.com/mikefarah/yq
 yq-site := https://mikefarah.gitbook.io/yq/
 
+ys-0-also := ys
+ys-0-auth := ingydotnet
+ys-0-desc := Stable v0 track of the YAMLScript ys command
+ys-0-repo := https://github.com/yaml/yamlscript
+ys-0-site := https://yamlscript.org/
+
+ys-1-also := ys
+ys-1-auth := ingydotnet
+ys-1-desc := Prerelease v1 track of the YAMLScript ys command
+ys-1-repo := https://github.com/yaml/yamlscript
+ys-1-site := https://yamlscript.org/
+
 zig-auth := andrewrk
 zig-desc := General purpose language for robust software
 zig-repo := https://github.com/ziglang/zig
